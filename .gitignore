@@ -1,0 +1,18 @@
+# LaTeX build output
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+main.pdf
+
+# Assignment instructions are not part of the LaTeX project
+consignes-1.pdf

@@ -1,0 +1,74 @@
+%==============================================================================
+%  CHAPITRE 2
+%==============================================================================
+
+\chapter{Recherche sur Internet avec l'intelligence artificielle}
+
+\section*{Introduction}
+Le chapitre précédent a présenté la recherche classique, où le moteur renvoie principalement une liste de pages à consulter. De nouveaux outils combinent la recherche documentaire avec des modèles d'intelligence artificielle capables de produire une réponse rédigée. Ce chapitre décrit cette évolution, son fonctionnement général et les précautions nécessaires pour utiliser ces réponses dans un travail universitaire.
+
+\section{De la liste de liens à la réponse synthétisée}
+
+\subsection{Une nouvelle manière d'interroger le Web}
+Dans une recherche classique, l'utilisateur formule des mots-clés, parcourt les résultats puis rassemble lui-même les informations pertinentes. Les interfaces conversationnelles permettent plutôt de poser une question en langage courant, de préciser le contexte au fil de l'échange et de demander une reformulation ou une synthèse. Cette évolution rend l'accès à l'information plus direct, mais peut masquer les étapes entre la question et la réponse.
+
+Certains systèmes associent la génération de texte à la récupération de documents. Le principe de la génération augmentée par récupération, ou RAG, consiste à chercher des passages pertinents dans une collection de documents, puis à fournir ces éléments à un modèle génératif pour qu'il formule une réponse \cite{lewis2020rag}. Le modèle ne remplace donc pas nécessairement l'index ou le moteur : il peut s'appuyer sur eux pour réunir du contexte avant de rédiger.
+
+\subsection{Étapes générales d'une recherche assistée par IA}
+Dans un système de type RAG, la demande peut être reformulée ou transformée en requête de recherche. Le système récupère ensuite des documents ou des extraits, puis les utilise comme contexte pour produire une réponse en langage naturel \cite{lewis2020rag}. Certaines interfaces affichent des liens ou des références associés aux passages récupérés ; leur présence facilite la vérification, mais ne garantit pas à elle seule que chaque phrase soit correctement étayée.
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox{0.72\textwidth}{\centering
+    \textbf{Question en langage naturel}\\[0.15cm]
+    Compréhension de la demande et recherche de documents\\[0.15cm]
+    $\downarrow$\\[0.15cm]
+    \textbf{Récupération du contexte}\\[0.15cm]
+    Sélection de pages ou de passages pertinents\\[0.15cm]
+    $\downarrow$\\[0.15cm]
+    \textbf{Génération d'une réponse}\\[0.15cm]
+    Synthèse à vérifier à partir des sources d'origine
+  }}
+  \caption{Étapes simplifiées d'une recherche avec génération augmentée par récupération}
+  \label{fig:rag}
+\end{figure}
+
+La figure~\ref{fig:rag} illustre un schéma général, et non le fonctionnement détaillé de tous les services. Les architectures et les sources accessibles varient d'un outil à l'autre ; il convient donc de consulter la documentation du service lorsqu'on décrit un outil particulier.
+
+\section{Apports et limites des outils d'IA}
+
+\subsection{Des possibilités pour l'apprentissage et la recherche}
+Une réponse synthétisée peut aider à obtenir une première explication, à repérer des concepts associés ou à dégager des pistes de recherche. Un outil conversationnel peut également aider à reformuler une question trop large en sous-questions plus faciles à documenter. Dans un travail universitaire, ces usages servent de point de départ : les affirmations importantes doivent ensuite être retrouvées dans des documents fiables et citées à partir de leur source originale.
+
+La comparaison avec la recherche classique est résumée dans le tableau~\ref{tab:comparaison}. Les deux approches peuvent être combinées : la synthèse accélère l'exploration, tandis que les pages et publications originales permettent d'examiner les preuves et les détails.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparaison entre recherche classique et recherche assistée par IA}
+  \label{tab:comparaison}
+  \begin{tabular}{@{}p{2.8cm}p{5.7cm}p{5.7cm}@{}}
+    \toprule
+    \textbf{Aspect} & \textbf{Recherche classique} & \textbf{Recherche assistée par IA} \\
+    \midrule
+    Résultat principal & Liste de pages à ouvrir et à comparer & Réponse rédigée, parfois accompagnée de sources \\
+    Rôle de l'utilisateur & Formuler la requête et faire la synthèse & Dialoguer avec l'outil, puis contrôler la synthèse \\
+    Atout fréquent & Accès direct aux documents d'origine & Exploration en langage courant et synthèse rapide \\
+    Précaution & Vérifier l'auteur, la date et la pertinence des pages & Vérifier chaque affirmation et ouvrir les sources citées \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Fiabilité, citations et esprit critique}
+Un modèle génératif peut produire une réponse fluide qui contient pourtant des erreurs ou des informations non étayées. Le profil de gestion des risques de l'intelligence artificielle générative du NIST décrit notamment le risque de « confabulation », c'est-à-dire la production de contenus faux présentés de manière convaincante \cite{nist2024genai}. Une réponse synthétique ne doit donc pas être considérée comme une source bibliographique.
+
+Pour vérifier une réponse, il est recommandé de consulter les liens fournis, de retrouver les passages qui soutiennent les affirmations, de confirmer les références dans une base académique et de comparer les informations importantes avec d'autres sources indépendantes. Si une source est absente, inaccessible ou ne confirme pas l'affirmation, celle-ci ne doit pas être présentée comme un fait établi.
+
+\section{Méthode d'utilisation responsable}
+
+\subsection{Intégrer l'IA à une recherche universitaire}
+Une démarche prudente consiste à utiliser l'IA pour explorer un sujet ou préparer des mots-clés, puis à effectuer la recherche documentaire dans des moteurs et des bases adaptées. Les articles, livres, normes et documentations officielles effectivement consultés doivent être cités dans le rapport. Il faut aussi respecter les consignes de l'enseignant et les règles de l'établissement concernant la déclaration de l'aide fournie par des outils d'IA.
+
+\textbf{L'IA est un assistant de recherche, pas une autorité bibliographique.} La responsabilité de vérifier les faits, de choisir les sources et de rédiger une synthèse fidèle reste celle des auteurs du rapport.
+
+\section*{Conclusion du chapitre}
+La recherche assistée par intelligence artificielle fait évoluer l'accès à l'information en associant parfois la récupération de documents à la génération d'une réponse en langage naturel. Cette approche peut faciliter l'exploration et la synthèse, mais elle comporte des risques d'erreurs et ne dispense pas de consulter les sources originales. La combinaison d'outils d'IA, de moteurs classiques et d'une vérification critique permet de bénéficier de cette évolution sans renoncer à la rigueur documentaire.

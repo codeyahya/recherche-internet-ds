@@ -1,0 +1,175 @@
+%==============================================================================
+%  TEMPLATE DE RAPPORT — INFORMATIONS DU PROJET
+%
+%  Structure :
+%    main.tex            fichier principal
+%    chapitres/          chapitre1.tex, chapitre2.tex, conclusion.tex
+%    images/             logos et figures
+%    references.bib      sources bibliographiques (format BibTeX)
+%
+%  Compilation : pdflatex, biber, pdflatex, pdflatex
+%==============================================================================
+\documentclass[12pt,a4paper]{report}
+
+%------------------------------------------------------------------------------
+%  LANGUE DU DOCUMENT
+%------------------------------------------------------------------------------
+\newif\ifenglish
+\englishfalse
+
+%------------------------------------------------------------------------------
+%  PACKAGES (structure du modèle)
+%------------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifenglish
+  \usepackage[english]{babel}
+\else
+  \usepackage[french]{babel}
+\fi
+\usepackage[a4paper,margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[backend=biber, style=numeric]{biblatex}
+\addbibresource{references.bib}
+
+\onehalfspacing
+\graphicspath{{images/}}
+
+%------------------------------------------------------------------------------
+%  INFORMATIONS DU RAPPORT
+%------------------------------------------------------------------------------
+\ifenglish
+  \newcommand{\ministere}{Ministry of Higher Education\\and Scientific Research}
+  \newcommand{\universite}{University of Sousse}
+  \newcommand{\etablissement}{Higher Institute of Computer Science and Communication Technologies -- ISITCom}
+  \newcommand{\diplome}{Bachelor's Degree in Computer Science}
+\else
+  \newcommand{\ministere}{Ministère de l'Enseignement Supérieur\\et de la Recherche Scientifique}
+  \newcommand{\universite}{Université de Sousse}
+  \newcommand{\etablissement}{Institut supérieur d'informatique et des technologies de communication -- ISITCom}
+  \newcommand{\diplome}{Licence en Informatique}
+\fi
+
+\newcommand{\typetravail}{Rapport}
+\newcommand{\specialite}{Multimédia}
+\newcommand{\matiere}{Digital Skills}
+\newcommand{\nompremieretudiant}{Étudiant 1}
+\newcommand{\prenompremieretudiant}{}
+\newcommand{\nomdeuxiemeetudiant}{Étudiant 2}
+\newcommand{\prenomdeuxiemeetudiant}{}
+\newcommand{\titre}{Recherche sur Internet et évolution vers la recherche assistée par l'intelligence artificielle}
+\newcommand{\sujet}{Recherche sur Internet}
+\newcommand{\annee}{2026--2027}
+
+\newcommand{\logoslot}[1]{%
+  \IfFileExists{images/#1}%
+    {\includegraphics[height=2.5cm]{#1}}%
+    {\fbox{\parbox[c][2.5cm][c]{3cm}{\centering\small #1}}}}
+
+%------------------------------------------------------------------------------
+%  TEXTES FIXES
+%------------------------------------------------------------------------------
+\ifenglish
+  \newcommand{\lblspecialite}{Speciality :}
+  \newcommand{\lblmatiere}{Course :}
+  \newcommand{\lblrealise}{Prepared by :}
+  \newcommand{\lblet}{AND :}
+  \newcommand{\lblsujet}{Subject :}
+\else
+  \newcommand{\lblspecialite}{Spécialité :}
+  \newcommand{\lblmatiere}{Matière :}
+  \newcommand{\lblrealise}{Réalisé par :}
+  \newcommand{\lblet}{ET :}
+  \newcommand{\lblsujet}{Sujet :}
+\fi
+
+%------------------------------------------------------------------------------
+%  EN-TÊTE ET PIED DE PAGE
+%------------------------------------------------------------------------------
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\sujet}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\leftmark}
+  \fancyhead[R]{\sujet}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+\lstset{basicstyle=\ttfamily\small, frame=single, breaklines=true,
+        numbers=left, numberstyle=\tiny}
+
+%==============================================================================
+\begin{document}
+%==============================================================================
+
+\begin{titlepage}
+  \centering
+
+  \logoslot{logo1.png}\hfill\logoslot{logo2.png}\hfill\logoslot{logo3.png}\par
+  \vspace{1cm}
+
+  {\Large\bfseries\MakeUppercase{\ministere} \par}
+  \vspace{0.3cm}
+  {\Large\bfseries\MakeUppercase{\universite} \par}
+  \vspace{0.3cm}
+  {\large \etablissement \par}
+
+  \vspace{1cm}
+  {\large\bfseries \diplome \par}
+  \vspace{0.3cm}
+  {\small\bfseries \lblspecialite{} \par}
+  {\bfseries \specialite \par}
+  \vspace{0.3cm}
+  {\small\bfseries \lblmatiere{} \matiere \par}
+  \vspace{0.3cm}
+  {\small\bfseries \lblrealise{} \par}
+  {\large\bfseries \prenompremieretudiant\ \nompremieretudiant \par}
+  \vspace{0.3cm}
+  {\small\bfseries \lblet{} \par}
+  {\large\bfseries \prenomdeuxiemeetudiant\ \nomdeuxiemeetudiant \par}
+  \vspace{0.3cm}
+  {\small\bfseries \lblsujet{} \par}
+
+  \vspace{0.3cm}
+  \rule{0.85\linewidth}{0.6pt}\par
+  \vspace{0.4cm}
+  {\LARGE\bfseries \titre \par}
+  \vspace{0.4cm}
+  \rule{0.85\linewidth}{0.6pt}\par
+
+  \vfill
+  {\large \annee \par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\input{chapitres/chapitre1}
+\input{chapitres/chapitre2}
+\input{chapitres/conclusion}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}
