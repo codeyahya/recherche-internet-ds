@@ -39,6 +39,13 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[backend=biber, style=numeric]{biblatex}
 \addbibresource{references.bib}
+\DeclareFieldFormat{labelnumberwidth}{%
+  \mkbibbrackets{%
+    \iffieldundef{url}
+      {\iffieldundef{doi}
+         {#1}
+         {\href{https://doi.org/\thefield{doi}}{#1}}}
+      {\href{\thefield{url}}{#1}}}}
 
 \onehalfspacing
 \graphicspath{{images/}}
