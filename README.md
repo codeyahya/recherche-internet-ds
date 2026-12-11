@@ -47,7 +47,7 @@ Après une modification dans TeXPage, synchronisez le projet avec Git. Évitez d
 
 ## Avant de rendre le rapport
 
-- Remplacez « Étudiant 1 » et « Étudiant 2 » par les noms des étudiants dans `main.tex`.
+- Vérifiez que les noms des deux étudiants sont corrects dans `main.tex`.
 - Vérifiez les informations de la page de garde.
 - Vérifiez les sources dans `references.bib` et les citations dans les chapitres.
 - Compilez le rapport et relisez le PDF final.
